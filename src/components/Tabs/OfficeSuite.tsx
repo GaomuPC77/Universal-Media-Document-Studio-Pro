@@ -543,7 +543,7 @@ export const OfficeSuite: React.FC<OfficeSuiteProps> = ({
       />
 
       {/* Sub Tabs Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
+      <div className="flex overflow-x-auto sm:grid sm:grid-cols-5 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
         {[
           { id: 'pdf-office', labelJa: 'PDF → Office / CSV', labelEn: 'PDF → Office', icon: ArrowRightLeft },
           { id: 'word-pdf', labelJa: 'Word (.docx) ⇔ PDF', labelEn: 'Word ⇔ PDF', icon: FileText },
@@ -557,7 +557,7 @@ export const OfficeSuite: React.FC<OfficeSuiteProps> = ({
             <button
               key={tab.id}
               onClick={() => setActiveTool(tab.id as any)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-bold transition ${
+              className={`flex items-center justify-center gap-1.5 py-2 px-3 sm:px-2 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -699,7 +699,7 @@ export const OfficeSuite: React.FC<OfficeSuiteProps> = ({
           </div>
 
           <div>
-            <label className="whitespace-nowrap">{lang === 'ja' ? '変換対象のWord / PDFファイルを選択:' : 'Select Target Word or PDF File:'}</label>
+            <label>{lang === 'ja' ? '変換対象のWord / PDFファイルを選択:' : 'Select Target Word or PDF File:'}</label>
             <select
               value={selectedWordFileId}
               onChange={(e) => {
@@ -781,7 +781,7 @@ export const OfficeSuite: React.FC<OfficeSuiteProps> = ({
           </div>
 
           <div>
-            <label className="whitespace-nowrap">{lang === 'ja' ? '変換対象のエクセル / CSVファイルを選択:' : 'Select Target Spreadsheet / CSV File:'}</label>
+            <label>{lang === 'ja' ? '変換対象のエクセル / CSVファイルを選択:' : 'Select Target Spreadsheet / CSV File:'}</label>
             <select
               value={selectedExcelFileId}
               onChange={(e) => {
@@ -1134,16 +1134,16 @@ export const OfficeSuite: React.FC<OfficeSuiteProps> = ({
           {showFindReplace && (
             <div className="p-3 bg-blue-50/70 dark:bg-slate-900 rounded-xl border border-blue-200 dark:border-slate-700 flex flex-col gap-2 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 flex-1 min-w-0 w-full sm:w-auto">
+                <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0 w-full sm:w-auto">
                   <input
                     type="text"
                     value={findQuery}
                     onChange={(e) => setFindQuery(e.target.value)}
                     placeholder={lang === 'ja' ? '検索する文字列...' : 'Find text...'}
-                    className="flex-1 min-w-0 px-2.5 py-1 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                    className="flex-1 min-w-[140px] px-2.5 py-1 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                     autoFocus
                   />
-                  <label className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none whitespace-nowrap">
+                  <label className="flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-300 cursor-pointer select-none whitespace-nowrap mb-0">
                     <input
                       type="checkbox"
                       checked={isCaseSensitive}

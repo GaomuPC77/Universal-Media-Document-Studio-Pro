@@ -526,7 +526,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
       <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0 w-full sm:w-auto">
           <Layers className="w-4 h-4 text-blue-600 shrink-0" />
-          <span className="font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+          <span className="font-bold text-slate-700 dark:text-slate-300">
             {lang === 'ja' ? '変換対象のPDFファイルを選択:' : 'Select Target PDF File:'}
           </span>
           <select
@@ -542,7 +542,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                 handleLoadPdf(found.file);
               }
             }}
-            className="main-select text-xs py-1.5 flex-1 min-w-0 mb-0"
+            className="main-select text-xs py-1.5 flex-1 min-w-0 w-full sm:w-auto mb-0"
           >
             <option value="">{lang === 'ja' ? '-- アップロードされたPDFを選択 --' : '-- Select Uploaded PDF --'}</option>
             <option value="__upload_new__">
@@ -572,9 +572,9 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                 if (onShowToast) onShowToast(lang === 'ja' ? `読み込み済みPDF ${pdfs.length}件を結合リストに追加しました` : `Added ${pdfs.length} loaded PDFs to merge list`);
               }
             }}
-            className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center gap-1.5 shadow-xs whitespace-nowrap"
+            className="w-full sm:w-auto px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold flex items-center justify-center gap-1.5 shadow-xs"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5 shrink-0" />
             <span>{lang === 'ja' ? 'キューのPDFを一括結合に追加' : 'Add All Loaded PDFs to Merge'}</span>
           </button>
         )}
@@ -615,17 +615,17 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
               </p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col gap-4">
               {/* PDF Info & Top Action Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                  <h3 className="font-bold text-sm text-slate-800 dark:text-slate-100">{currentFile.name}</h3>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-bold text-sm text-slate-800 dark:text-slate-100 break-all">{currentFile.name}</h3>
                   <p className="text-xs text-slate-500 mt-0.5">
                     {pages.length} {lang === 'ja' ? 'ページ' : 'pages'} • {(currentFile.size / (1024 * 1024)).toFixed(2)} MB • {selectedPages.size} {lang === 'ja' ? 'ページ削除選択中' : 'pages marked for deletion'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => rotateAllPages(90)}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 transition"
@@ -656,8 +656,8 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
               </div>
 
               {/* Instructions banner */}
-              <div className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-600 dark:text-slate-300 flex items-center justify-between">
-                <span>
+              <div className="p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <span className="flex-1 min-w-0">
                   {lang === 'ja'
                     ? 'サムネイルをクリックすると「削除対象」としてマーク/解除できます。回転アイコンで個別回転も可能です。'
                     : 'Click any thumbnail to mark/unmark for deletion. Use the rotate icon on cards for individual rotation.'}
@@ -665,7 +665,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                 {selectedPages.size > 0 && (
                   <button
                     onClick={() => setSelectedPages(new Set())}
-                    className="text-xs text-blue-600 dark:text-blue-400 font-semibold underline"
+                    className="text-xs text-blue-600 dark:text-blue-400 font-semibold underline shrink-0"
                   >
                     {lang === 'ja' ? '削除選択を全解除' : 'Deselect All'}
                   </button>
@@ -752,7 +752,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
       {/* 1.5 Interactive Markup & Text Box Tab */}
       {activeSubTab === 'markup' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col gap-4">
           <div>
             <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
               {lang === 'ja' ? 'PDFマークアップ・テキストボックス追加' : 'PDF Markup & Text Box Editor'}
@@ -803,9 +803,9 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
       {/* 2. Merge Multiple PDFs Tab */}
       {activeSubTab === 'merge' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
-          <div className="flex items-center justify-between">
-            <div>
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 flex-1">
               <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 {lang === 'ja' ? '複数のPDFファイルを1つに結合' : 'Merge Multiple PDF Files'}
               </h3>
@@ -818,7 +818,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
             <button
               onClick={() => mergeInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{lang === 'ja' ? 'PDFを追加' : 'Add PDF'}</span>
@@ -841,7 +841,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
           {mergeFiles.length === 0 ? (
             <div
               onClick={() => mergeInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 dark:bg-slate-800/30 transition"
+              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 dark:bg-slate-800/30 transition"
             >
               <Layers className="w-10 h-10 text-slate-400 mb-2" />
               <p className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -853,19 +853,19 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
               {mergeFiles.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50"
+                  className="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 text-center font-mono tabular-nums font-bold text-xs text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span className="w-6 text-center font-mono tabular-nums font-bold text-xs text-slate-500 dark:text-slate-400 shrink-0">
                       {idx + 1}.
                     </span>
-                    <div>
-                      <h4 className="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-200">{item.name}</h4>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-200 truncate">{item.name}</h4>
                       <p className="text-[11px] text-slate-500">{(item.size / 1024).toFixed(1)} KB</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => setMergeFiles((prev) => prev.filter((f) => f.id !== item.id))}
                       className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition"
@@ -880,7 +880,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                 <button
                   onClick={handleMergePdfs}
                   disabled={mergeFiles.length < 2 || isProcessing}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 text-white text-xs font-bold shadow-md shadow-blue-500/20 transition"
                 >
                   {isProcessing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <FileCheck className="w-4 h-4" />}
                   <span>{lang === 'ja' ? 'PDFを結合してダウンロード' : 'Merge & Download PDF'}</span>
@@ -893,7 +893,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
       {/* 3. Split PDF Tab */}
       {activeSubTab === 'split' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div>
             <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
               {lang === 'ja' ? 'PDFの分割・ページ抽出' : 'Split & Extract PDF Pages'}
@@ -906,7 +906,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
           {!currentFile ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
+              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
             >
               <Scissors className="w-10 h-10 text-slate-400 mb-2" />
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -915,21 +915,21 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-900 text-xs text-blue-800 dark:text-blue-300 flex items-center justify-between">
-                <span>
+              <div className="p-3 bg-blue-50 dark:bg-blue-950/40 rounded-xl border border-blue-200 dark:border-blue-900 text-xs text-blue-800 dark:text-blue-300 flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 break-all">
                   対象: <strong>{currentFile.name}</strong> ({pages.length} ページ)
                 </span>
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="text-xs underline font-semibold text-blue-600 dark:text-blue-400"
+                  className="text-xs underline font-semibold text-blue-600 dark:text-blue-400 shrink-0"
                 >
                   {lang === 'ja' ? '別のファイルを選択' : 'Change File'}
                 </button>
               </div>
 
               {/* Mode 1: Split every single page */}
-              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                <div>
+              <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <h4 className="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-200">
                     {lang === 'ja' ? '1ページずつ全分割 (ZIPアーカイブ)' : 'Split Every Page into Individual PDFs'}
                   </h4>
@@ -938,7 +938,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                 <button
                   onClick={() => handleSplitPdf('single')}
                   disabled={isProcessing}
-                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs"
+                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs self-end sm:self-center shrink-0"
                 >
                   {lang === 'ja' ? '全分割実行' : 'Split All'}
                 </button>
@@ -973,7 +973,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
       {/* 4. Watermark Tab */}
       {activeSubTab === 'watermark' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div>
             <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
               {lang === 'ja' ? 'PDFに透かし・ウォーターマークを追加' : 'Add Watermark to PDF'}
@@ -986,7 +986,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
           {!currentFile ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
+              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
             >
               <Stamp className="w-10 h-10 text-slate-400 mb-2" />
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1006,7 +1006,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                     onChange={(e) => setWatermarkText(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200"
                   />
-                  <div className="flex gap-1.5 mt-2">
+                  <div className="flex flex-wrap gap-1.5 mt-2">
                     {['社外秘', 'CONFIDENTIAL', 'SAMPLE', '見本', 'COPY'].map((preset) => (
                       <button
                         key={preset}
@@ -1055,7 +1055,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                     {lang === 'ja' ? '回転角度' : 'Angle'}
                   </label>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {[0, 30, 45, 60, 90].map((angle) => (
                       <button
                         key={angle}
@@ -1114,7 +1114,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
 
       {/* 5. Page Numbering Tab */}
       {activeSubTab === 'numbering' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div>
             <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
               {lang === 'ja' ? 'ページ番号・ヘッダー/フッター追加' : 'Add Page Numbers to PDF'}
@@ -1127,7 +1127,7 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
           {!currentFile ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
+              className="border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer bg-slate-50/50 transition"
             >
               <Hash className="w-10 h-10 text-slate-400 mb-2" />
               <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -1135,12 +1135,12 @@ export const PdfSuite: React.FC<PdfSuiteProps> = ({
               </p>
             </div>
           ) : (
-            <div className="flex flex-col gap-4 max-w-lg">
+            <div className="flex flex-col gap-4 max-w-lg w-full">
               <div>
                 <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                   {lang === 'ja' ? '番号フォーマット' : 'Numbering Format'}
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {[
                     { id: 'page_of_total', label: 'Page 1 of 10' },
                     { id: 'dash_page_dash', label: '- 1 -' },

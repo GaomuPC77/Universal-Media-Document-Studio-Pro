@@ -331,13 +331,12 @@ export const StatusQueueCard: React.FC<StatusQueueCardProps> = ({
       </div>
 
       {/* Batch Download / Cloud Sync Actions */}
-      <div style={{ display: 'flex', gap: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
+      <div className="flex flex-col sm:flex-row gap-2.5 mt-4">
         <button
           id="downloadAllBtn"
           onClick={handleDownloadAllZip}
           disabled={doneCount === 0 || isDownloadingZip}
-          className="btn"
-          style={{ flex: 1, minWidth: '200px', marginTop: 0 }}
+          className="btn flex-1 min-w-0 w-full sm:w-auto sm:min-w-[200px] m-0"
         >
           {isDownloadingZip ? <RefreshCw className="w-4 h-4 animate-spin inline mr-1" /> : <FolderArchive className="w-4 h-4 inline mr-1" />}
           <span>{lang === 'ja' ? '変換済みファイルを一括ZIPダウンロード' : 'Download All Converted as ZIP'}</span>
@@ -347,18 +346,9 @@ export const StatusQueueCard: React.FC<StatusQueueCardProps> = ({
           id="saveAllToDriveBtn"
           onClick={handleSaveAllToDrive}
           disabled={doneCount === 0 || isSavingAllToDrive}
-          className="btn btn-drive-action"
-          style={{
-            flex: 1,
-            minWidth: '200px',
-            marginTop: 0,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-          }}
+          className="btn btn-drive-action flex-1 min-w-0 w-full sm:w-auto sm:min-w-[200px] m-0 inline-flex items-center justify-center gap-1.5"
         >
-          <HardDrive className="w-4 h-4" />
+          <HardDrive className="w-4 h-4 shrink-0" />
           <span id="saveAllToDriveBtnText">
             {isSavingAllToDrive
               ? lang === 'ja'

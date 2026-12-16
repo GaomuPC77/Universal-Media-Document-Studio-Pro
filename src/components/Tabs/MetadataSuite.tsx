@@ -715,7 +715,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
         <div className="flex flex-col gap-4">
           {/* File Selector Row */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex-1 min-w-[220px]">
+            <div className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] min-w-0">
               <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1 block">
                 {lang === 'ja' ? '検査・編集するファイル:' : 'Target File:'}
               </label>
@@ -732,7 +732,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
               </select>
             </div>
             {activeEntry && (
-              <div className="pt-5 flex items-center gap-2">
+              <div className="pt-1 sm:pt-5 flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => handleReinspect(activeEntry.id)}
                   disabled={activeEntry.isInspecting}
@@ -823,7 +823,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
               </div>
 
               {/* Section Sub-Tabs */}
-              <div className="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2">
+              <div className="flex overflow-x-auto sm:flex-wrap gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-2">
                 {[
                   { id: 'basic', labelJa: 'ファイル名・拡張子・日時', labelEn: 'Name, Ext & Dates', icon: Calendar },
                   { id: 'gps', labelJa: `位置情報 GPS${meta.gps.found ? ' *' : ''}`, labelEn: `GPS${meta.gps.found ? ' *' : ''}`, icon: MapPin },
@@ -1804,7 +1804,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
           </div>
 
           {/* Multi-file Table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="overflow-x-auto max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-800">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
@@ -1927,7 +1927,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
                   <option value="anonymize">{lang === 'ja' ? 'ランダム匿名化 (doc_001_xxxx)' : 'Anonymize Names'}</option>
                 </select>
                 {batchRenameMode === 'affix' && (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="text"
                       value={batchPrefix}
@@ -2069,7 +2069,7 @@ export const MetadataSuite: React.FC<MetadataSuiteProps> = ({
                   <option value="set">{lang === 'ja' ? '指定座標に一括設定' : 'Set Unified GPS Coordinates'}</option>
                 </select>
                 {batchGpsAction === 'set' && (
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="number"
                       step="0.000001"

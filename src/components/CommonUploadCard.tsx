@@ -64,10 +64,12 @@ export const CommonUploadCard: React.FC<CommonUploadCardProps> = ({
         <label style={{ marginBottom: 0, fontWeight: 700 }}>
           {lang === 'ja' ? '1. 処理するファイルの読み込み・追加:' : '1. Add Files to Process:'}
         </label>
-        <div id="driveAccountStatus" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem' }}>
+        <div id="driveAccountStatus" className="flex flex-wrap items-center gap-1.5 text-xs min-w-0 max-w-full">
           {isConnected && driveUser ? (
-            <span id="driveStatusText" className="text-xs font-medium text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
-              <span>Drive: <strong className="text-slate-900 dark:text-slate-100">{driveUser.displayName || driveUser.emailAddress}</strong></span>
+            <span id="driveStatusText" className="text-xs font-medium text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1 min-w-0 max-w-full">
+              <span className="truncate max-w-[200px] sm:max-w-xs">
+                Drive: <strong className="text-slate-900 dark:text-slate-100">{driveUser.displayName || driveUser.emailAddress}</strong>
+              </span>
             </span>
           ) : (
             <span id="driveStatusText" style={{ color: 'var(--text-sub)' }}>

@@ -492,13 +492,13 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
       />
 
       {/* Sub Tabs */}
-      <div className="grid grid-cols-3 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 max-w-lg mx-auto w-full">
+      <div className="flex overflow-x-auto sm:grid sm:grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 max-w-lg mx-auto w-full">
         <button
           onClick={() => {
             stopCamera();
             setActiveTab('ocr');
           }}
-          className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 sm:px-2 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 ${
             activeTab === 'ocr'
               ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -511,7 +511,7 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
           onClick={() => {
             setActiveTab('qr-scan');
           }}
-          className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 sm:px-2 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 ${
             activeTab === 'qr-scan'
               ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -525,7 +525,7 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
             stopCamera();
             setActiveTab('qr');
           }}
-          className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition ${
+          className={`flex items-center justify-center gap-1.5 py-2 px-3 sm:px-2 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 ${
             activeTab === 'qr'
               ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
               : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -538,9 +538,9 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
 
       {/* 1. OCR Tool */}
       {activeTab === 'ocr' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div>
+            <div className="min-w-0 flex-1">
               <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 {lang === 'ja' ? '画像・PDFから文字を自動認識 (ローカルOCR)' : 'In-Browser Local OCR Text Extraction'}
               </h3>
@@ -551,11 +551,11 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
               <select
                 value={ocrLang}
                 onChange={(e) => setOcrLang(e.target.value as any)}
-                className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold"
+                className="w-full sm:w-auto max-w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold"
               >
                 <option value="jpn+eng">日本語 + 英語 (Japanese + English)</option>
                 <option value="jpn">日本語のみ (Japanese)</option>
@@ -628,8 +628,8 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Left: Image preview */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-2 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-500 uppercase">{lang === 'ja' ? '入力元プレビュー' : 'Source Preview'}</span>
                   <button
                     onClick={() => handleSelectOcrFile(ocrImage)}
@@ -654,14 +654,14 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
               </div>
 
               {/* Right: Extracted text */}
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-2 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold text-slate-500 uppercase">
                     {lang === 'ja' ? '認識テキスト結果' : 'Extracted Text Result'}
                   </span>
 
                   {extractedText && (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <button
                         onClick={handleCopyText}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100"
@@ -717,9 +717,9 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
 
       {/* 1.5. QR Code Scanner Tool (Camera & Image) */}
       {activeTab === 'qr-scan' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
-            <div>
+            <div className="min-w-0 flex-1">
               <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
                 {lang === 'ja' ? 'カメラ・画像・PDFからQRコード読み取り' : 'Scan QR Code from Camera, Image, or PDF'}
               </h3>
@@ -730,7 +730,7 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => {
                   stopCamera();
@@ -820,14 +820,14 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
 
                     {isCameraActive && (
                       <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                        <div className="w-48 h-48 border-2 border-emerald-400/90 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.35)] relative">
+                        <div className="w-36 h-36 sm:w-48 sm:h-48 border-2 border-emerald-400/90 rounded-2xl shadow-[0_0_0_9999px_rgba(0,0,0,0.35)] relative">
                           <div className="absolute inset-x-2 top-1/2 h-0.5 bg-emerald-400/80" />
                         </div>
                       </div>
                     )}
 
                     {!isCameraActive && (
-                      <div className="flex flex-col items-center justify-center p-6 text-center text-slate-400 gap-3">
+                      <div className="flex flex-col items-center justify-center p-4 sm:p-6 text-center text-slate-400 gap-3">
                         <Camera className="w-10 h-10 text-slate-500" />
                         <p className="text-xs">
                           {lang === 'ja'
@@ -844,7 +844,7 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <button
                       onClick={() => {
                         const nextMode = facingMode === 'environment' ? 'user' : 'environment';
@@ -915,14 +915,14 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
             </div>
 
             {/* Right: Decoded QR Result */}
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold text-slate-500 uppercase">
                   {lang === 'ja' ? 'QRコード読み取り結果' : 'Decoded QR Content'}
                 </span>
 
                 {qrDecodedText && (
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button
                       onClick={() => {
                         navigator.clipboard.writeText(qrDecodedText);
@@ -991,7 +991,7 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
 
       {/* 2. QR Code Tool */}
       {activeTab === 'qr' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center">
           <div className="flex flex-col gap-4">
             <div>
               <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">
@@ -1085,9 +1085,9 @@ export const OcrSuite: React.FC<OcrSuiteProps> = ({
           </div>
 
           {/* QR Preview & Download */}
-          <div className="flex flex-col items-center justify-center p-6 bg-slate-100 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700 gap-4">
-            <div className="p-4 bg-white rounded-2xl shadow-md flex items-center justify-center">
-              {generatedQrUrl && <img src={generatedQrUrl} alt="QR Code" className="w-48 h-48 object-contain" />}
+          <div className="flex flex-col items-center justify-center p-4 sm:p-6 bg-slate-100 dark:bg-slate-800/40 rounded-2xl border border-slate-200 dark:border-slate-700 gap-4">
+            <div className="p-3 sm:p-4 bg-white rounded-2xl shadow-md flex items-center justify-center">
+              {generatedQrUrl && <img src={generatedQrUrl} alt="QR Code" className="w-40 h-40 sm:w-48 sm:h-48 object-contain" />}
             </div>
 
             <button

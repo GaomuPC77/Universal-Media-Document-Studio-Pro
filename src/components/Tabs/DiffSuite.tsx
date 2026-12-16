@@ -143,7 +143,7 @@ export const DiffSuite: React.FC<DiffSuiteProps> = ({
   };
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-6 max-w-5xl mx-auto">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5 sm:gap-6 max-w-5xl mx-auto">
       {/* Add To Queue Confirmation Modal */}
       <AddToQueuePromptModal
         file={pendingPromptFile?.file || null}
@@ -275,8 +275,8 @@ export const DiffSuite: React.FC<DiffSuiteProps> = ({
       {/* Inputs Side-by-side */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Old version */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
               {lang === 'ja' ? '変更前 (元の文書)' : 'Original (Old)'}
             </span>
@@ -308,8 +308,8 @@ export const DiffSuite: React.FC<DiffSuiteProps> = ({
         </div>
 
         {/* New version */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-2 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
               {lang === 'ja' ? '変更後 (新しい文書)' : 'Modified (New)'}
             </span>
@@ -357,7 +357,7 @@ export const DiffSuite: React.FC<DiffSuiteProps> = ({
         <div className="flex flex-col gap-3 pt-3 border-t border-slate-200 dark:border-slate-800 animate-fade-in">
           {/* Summary Badges & Export Button */}
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <span className="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
                 +{diffResult.addedCount} {lang === 'ja' ? '行追加' : 'lines added'}
               </span>
@@ -394,10 +394,10 @@ export const DiffSuite: React.FC<DiffSuiteProps> = ({
                 <span className="w-6 flex-shrink-0 select-none font-bold">
                   {c.type === 'added' ? '+' : c.type === 'removed' ? '-' : ' '}
                 </span>
-                <span className="w-12 text-slate-400 text-[11px] flex-shrink-0 select-none">
+                <span className="w-10 sm:w-12 text-slate-400 text-[11px] flex-shrink-0 select-none">
                   {c.lineNumberOld || c.lineNumberNew || ''}
                 </span>
-                <span className="whitespace-pre-wrap flex-1">{c.value}</span>
+                <span className="whitespace-pre-wrap flex-1 min-w-0 break-words">{c.value}</span>
               </div>
             ))}
           </div>

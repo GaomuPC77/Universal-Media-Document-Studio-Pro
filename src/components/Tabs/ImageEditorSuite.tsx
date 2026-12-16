@@ -1245,7 +1245,7 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
       </div>
 
       {activeTool === 'batch' ? (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
             <div>
               <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
@@ -1274,8 +1274,8 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Target Image Selection */}
-            <div className="lg:col-span-7 flex flex-col gap-3">
-              <div className="flex items-center justify-between text-xs">
+            <div className="lg:col-span-7 flex flex-col gap-3 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-slate-700 dark:text-slate-200">
                   {lang === 'ja' ? '変換対象の画像' : 'Source Images'} ({batchSelectedIds.size}/{availableImageItems.length})
                 </span>
@@ -1574,8 +1574,8 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
       ) : !currentFile ? (
         <div className="flex flex-col gap-4">
           {availableImageItems.length > 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-4">
-              <div className="flex items-center justify-between">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm flex items-center gap-2">
                     <FolderOpen className="w-4 h-4 text-blue-600" />
@@ -1666,7 +1666,7 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left 8 Cols: Interactive Canvas Viewport */}
-          <div className="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col gap-3">
+          <div className="lg:col-span-8 min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-sm flex flex-col gap-3">
             {/* Top Action Bar (Undo/Redo, Dimensions, Export) */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-1.5">
@@ -1803,7 +1803,7 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
 
             {/* Canvas Container */}
             <div
-              className={`relative rounded-xl overflow-hidden flex items-center justify-center min-h-[360px] max-h-[580px] p-2 select-none transition-colors border border-slate-200 dark:border-slate-800 ${
+              className={`relative rounded-xl overflow-hidden flex items-center justify-center min-h-[260px] sm:min-h-[360px] max-h-[580px] p-2 select-none transition-colors border border-slate-200 dark:border-slate-800 ${
                 canvasBgMode === 'white'
                   ? 'bg-white'
                   : canvasBgMode === 'dark'
@@ -1851,7 +1851,7 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
           </div>
 
           {/* Right 4 Cols: Active Tool Inspector Controls */}
-          <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col gap-4">
+          <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col gap-4">
             {/* 1. Adjust & Contrast */}
             {activeTool === 'adjust' && (
               <div className="flex flex-col gap-4">
@@ -2118,7 +2118,7 @@ export const ImageEditorSuite: React.FC<ImageEditorSuiteProps> = ({
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1.5">
                     {lang === 'ja' ? '描画カラー' : 'Color'}
                   </label>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ffffff', '#0f172a'].map((c) => (
                       <button
                         key={c}

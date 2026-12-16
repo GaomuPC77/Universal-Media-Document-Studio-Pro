@@ -177,7 +177,7 @@ export const WorkspaceBackupCard: React.FC<WorkspaceBackupCardProps> = ({
         {/* Left Column: Export Backup */}
         <div className="p-4 rounded-xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-3">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Download className="w-4 h-4 text-blue-600" />
                 <span>{lang === 'ja' ? '作業状態をバックアップ出力' : 'Export Current Workspace'}</span>

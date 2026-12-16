@@ -178,9 +178,24 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const svgHostRef = useRef<HTMLDivElement>(null);
   const artboardBoxRef = useRef<HTMLDivElement>(null);
+  const artboardViewportRef = useRef<HTMLDivElement>(null);
+  const [viewportWidth, setViewportWidth] = useState<number>(640);
   const loadedSharedRef = useRef<File | null>(null);
   const svgCodeRef = useRef<string>(svgCode);
   svgCodeRef.current = svgCode;
+
+  useEffect(() => {
+    const el = artboardViewportRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = Math.floor(entry.contentRect.width);
+        if (w > 0) setViewportWidth(w);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const docInfo: SvgDocumentInfo = useMemo(() => inspectSvgDocument(svgCode), [svgCode]);
 
@@ -454,8 +469,8 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
     [docInfo.viewBox]
   );
 
-  // Start dragging an individual vertex handle
-  const handleVertexMouseDown = (e: React.MouseEvent<HTMLButtonElement>, vertexIndex: number) => {
+  // Start dragging an individual vertex handle (Pointer Events for mouse + touch + pen)
+  const handleVertexPointerDown = (e: React.PointerEvent<HTMLButtonElement>, vertexIndex: number) => {
     e.stopPropagation();
     e.preventDefault();
     if (!selectedPath || !svgHostRef.current) return;
@@ -480,7 +495,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
       moved: false,
     };
 
-    const onWindowMouseMove = (ev: MouseEvent) => {
+    const onWindowPointerMove = (ev: PointerEvent) => {
       const drag = vertexDragRef.current;
       if (!drag) return;
       let localPt: { x: number; y: number };
@@ -502,9 +517,10 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
       setCodeDraft(nextSvg);
     };
 
-    const onWindowMouseUp = () => {
-      window.removeEventListener('mousemove', onWindowMouseMove);
-      window.removeEventListener('mouseup', onWindowMouseUp);
+    const onWindowPointerUp = () => {
+      window.removeEventListener('pointermove', onWindowPointerMove);
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerUp);
       const drag = vertexDragRef.current;
       vertexDragRef.current = null;
       if (drag && drag.moved && svgCodeRef.current !== drag.startSvgCode) {
@@ -512,8 +528,9 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
       }
     };
 
-    window.addEventListener('mousemove', onWindowMouseMove);
-    window.addEventListener('mouseup', onWindowMouseUp);
+    window.addEventListener('pointermove', onWindowPointerMove);
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerUp);
   };
 
   const hitTestSvgElement = (clientX: number, clientY: number): string | null => {
@@ -542,8 +559,13 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
     }
   };
 
-  const handleArtboardPointerDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!docInfo.valid || e.button !== 0) return;
+  const handleArtboardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!docInfo.valid || e.button > 0) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore if synthetic
+    }
     const svgPt = clientToSvgPoint(e.clientX, e.clientY);
 
     if (activeTool === 'nodes') {
@@ -611,7 +633,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
     });
   };
 
-  const handleArtboardPointerMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleArtboardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragStateRef.current;
     if (!drag) return;
 
@@ -649,10 +671,17 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
     }
   };
 
-  const handleArtboardPointerUp = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleArtboardPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragStateRef.current;
     if (!drag) return;
     dragStateRef.current = null;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // ignore
+    }
 
     if (drag.mode === 'move' && drag.path) {
       const svgPt = clientToSvgPoint(e.clientX, e.clientY);
@@ -969,8 +998,8 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
       />
 
       {/* File Source & Starter Template Bar */}
-      <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2 min-w-0">
+      <div className="p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs min-w-0">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto flex-1">
           <FolderOpen className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
           <select
             value={selectedQueueId}
@@ -990,7 +1019,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                 if (file) loadSvgFile(file);
               }
             }}
-            className="main-select text-xs py-1.5 px-2.5 mb-0 w-auto min-w-[200px]"
+            className="main-select text-xs py-1.5 px-2.5 mb-0 w-full sm:w-auto sm:min-w-[200px] max-w-full"
             aria-label={lang === 'ja' ? 'SVGファイル選択' : 'Select SVG File'}
           >
             <option value="">
@@ -1031,7 +1060,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                 commitSvgChange(tpl.svg, null);
               }
             }}
-            className="main-select text-xs py-1.5 px-2.5 mb-0 w-auto"
+            className="main-select text-xs py-1.5 px-2.5 mb-0 w-full sm:w-auto max-w-full"
             aria-label={lang === 'ja' ? '新規テンプレートから作成' : 'New from template'}
           >
             <option value="">{lang === 'ja' ? '+ 新規テンプレート...' : '+ New Template...'}</option>
@@ -1043,12 +1072,12 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
           </select>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums font-mono">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 tabular-nums font-mono w-full sm:w-auto min-w-0">
           <input
             type="text"
             value={fileName}
             onChange={(e) => setFileName(e.target.value)}
-            className="px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-mono w-36"
+            className="px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-mono flex-1 sm:flex-initial min-w-0 w-full sm:w-36"
             aria-label={lang === 'ja' ? '出力ファイル名' : 'Filename'}
           />
           <span aria-hidden="true">·</span>
@@ -1202,7 +1231,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
         <div className="lg:col-span-8 flex flex-col gap-4">
           {/* Interactive Visual Artboard */}
           {viewMode !== 'code' && (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold text-slate-700 dark:text-slate-200">
                   {activeTool === 'select' &&
@@ -1254,7 +1283,8 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
               </div>
 
               <div
-                className={`relative rounded-xl border border-slate-200 dark:border-slate-800 overflow-auto flex items-center justify-center min-h-[380px] max-h-[560px] p-6 select-none ${
+                ref={artboardViewportRef}
+                className={`relative rounded-xl border border-slate-200 dark:border-slate-800 overflow-auto flex items-center justify-center min-h-[280px] sm:min-h-[380px] max-h-[560px] p-3 sm:p-6 select-none ${
                   bgMode === 'white'
                     ? 'bg-white'
                     : bgMode === 'dark'
@@ -1265,17 +1295,20 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                 {docInfo.valid ? (
                   <div
                     ref={artboardBoxRef}
-                    onMouseDown={handleArtboardPointerDown}
-                    onMouseMove={handleArtboardPointerMove}
-                    onMouseUp={handleArtboardPointerUp}
-                    onMouseLeave={handleArtboardPointerUp}
+                    onPointerDown={handleArtboardPointerDown}
+                    onPointerMove={handleArtboardPointerMove}
+                    onPointerUp={handleArtboardPointerUp}
+                    onPointerCancel={handleArtboardPointerUp}
                     onDoubleClick={handleArtboardDoubleClick}
                     style={{
                       aspectRatio: `${docInfo.viewBox.w} / ${docInfo.viewBox.h}`,
-                      width: `${Math.round(Math.min(540, Math.max(220, docInfo.viewBox.w)) * zoom)}px`,
+                      width: `${Math.round(
+                        Math.min(580, Math.max(180, Math.min(Math.max(220, docInfo.viewBox.w), Math.max(200, viewportWidth - 36)))) *
+                          zoom
+                      )}px`,
                       maxWidth: 'none',
                     }}
-                    className={`relative shrink-0 shadow-sm ring-1 ring-slate-300/80 dark:ring-slate-700 ${
+                    className={`relative shrink-0 shadow-sm ring-1 ring-slate-300/80 dark:ring-slate-700 touch-none ${
                       activeTool === 'select' || activeTool === 'nodes' ? 'cursor-default' : 'cursor-crosshair'
                     }`}
                   >
@@ -1381,7 +1414,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                             <button
                               key={`vtx_${v.index}`}
                               type="button"
-                              onMouseDown={(e) => handleVertexMouseDown(e, v.index)}
+                              onPointerDown={(e) => handleVertexPointerDown(e, v.index)}
                               style={{
                                 left: `${v.leftPct}%`,
                                 top: `${v.topPct}%`,
@@ -1389,10 +1422,10 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                               }}
                               title={`${v.label} (${Math.round(v.x * 10) / 10}, ${Math.round(v.y * 10) / 10})`}
                               aria-label={v.label}
-                              className={`absolute z-10 border-2 border-white shadow-sm cursor-grab active:cursor-grabbing transition-transform hover:scale-125 ${
+                              className={`absolute z-10 border-2 border-white shadow-sm cursor-grab active:cursor-grabbing transition-transform hover:scale-125 touch-none before:content-[''] before:absolute before:-inset-2 ${
                                 isControl
-                                  ? 'w-2.5 h-2.5 rounded-full bg-sky-500'
-                                  : 'w-3 h-3 rounded-[2px] bg-blue-600'
+                                  ? 'w-3 h-3 sm:w-2.5 sm:h-2.5 rounded-full bg-sky-500'
+                                  : 'w-3.5 h-3.5 sm:w-3 sm:h-3 rounded-[2px] bg-blue-600'
                               } ${isActive ? 'ring-2 ring-amber-400 scale-125' : ''}`}
                             />
                           );
@@ -1495,7 +1528,7 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
         {/* Right 4 Cols: Inspector Panel */}
         <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-4">
           {/* Inspector Sub-Tabs */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+          <div className="flex overflow-x-auto sm:grid sm:grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             {[
               { id: 'props', labelJa: '要素・スタイル', labelEn: 'Element', icon: Sliders },
               { id: 'layers', labelJa: 'レイヤー・色', labelEn: 'Layers & Colors', icon: Layers },
@@ -1508,13 +1541,13 @@ export const SvgEditorSuite: React.FC<SvgEditorSuiteProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setInspectorTab(tab.id as InspectorTab)}
-                  className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-md text-xs font-semibold whitespace-nowrap transition ${
+                  className={`flex items-center justify-center gap-1 py-1.5 px-2.5 sm:px-1.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 transition ${
                     active
                       ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   <span>{lang === 'ja' ? tab.labelJa : tab.labelEn}</span>
                 </button>
               );

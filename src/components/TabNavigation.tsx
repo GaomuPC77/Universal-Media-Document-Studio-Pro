@@ -163,10 +163,10 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({
   return (
     <div id="tabNavContainer" className="w-full">
       {onChangeAdaptiveMode && (
-        <div className="flex flex-wrap items-center justify-end gap-2 mb-1.5">
+        <div className="flex flex-wrap items-center justify-end gap-2 mb-1.5 min-w-0 max-w-full">
           <label
             htmlFor="tabAdaptiveModeSelect"
-            className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap"
+            className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap mb-0"
           >
             {lang === 'ja' ? 'タブ表示:' : 'Tab Behavior:'}
           </label>
@@ -174,7 +174,7 @@ export const TabNavigation: React.FC<TabNavigationProps> = ({
             id="tabAdaptiveModeSelect"
             value={adaptiveMode}
             onChange={(e) => onChangeAdaptiveMode(e.target.value as TabAdaptiveMode)}
-            className="select-sm text-[11px] py-1 px-2"
+            className="select-sm text-[11px] py-1 px-2 w-full sm:w-auto max-w-full min-w-0 flex-1 sm:flex-initial truncate"
             aria-label={lang === 'ja' ? '処理タブの自動動作モード' : 'Tab adaptive behavior mode'}
           >
             <option value="scroll">

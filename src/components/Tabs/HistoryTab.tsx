@@ -292,7 +292,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-3 pt-3">
           {/* Search Box */}
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative w-full sm:w-auto sm:flex-1 sm:min-w-[200px] min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -369,7 +369,7 @@ export const HistoryTab: React.FC<HistoryTabProps> = ({
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
+                className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
               >
                 {/* File info */}
                 <div className="flex items-center gap-3 min-w-0 flex-1">

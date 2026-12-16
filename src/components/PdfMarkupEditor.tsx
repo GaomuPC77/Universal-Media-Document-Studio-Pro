@@ -121,6 +121,8 @@ export const PdfMarkupEditor: React.FC<PdfMarkupEditorProps> = ({
 
   // Interactive drag / draw state
   const canvasWrapRef = useRef<HTMLDivElement>(null);
+  const viewportScrollRef = useRef<HTMLDivElement>(null);
+  const manualZoomRef = useRef<boolean>(false);
   const [draftShape, setDraftShape] = useState<{
     kind: MarkupToolId;
     startX: number;
@@ -157,9 +159,37 @@ export const PdfMarkupEditor: React.FC<PdfMarkupEditorProps> = ({
     setRedoStack([]);
     setSelected(null);
     setCurrentPageIndex(0);
+    manualZoomRef.current = false;
   }, [pdfFile]);
 
   const currentPage = pdfPages[currentPageIndex];
+
+  const fitToViewport = () => {
+    const el = viewportScrollRef.current;
+    if (!el || !currentPage || currentPage.width <= 0) return;
+    const avail = el.clientWidth - 24;
+    if (avail > 80) {
+      const fitted = Math.max(0.35, Math.min(1.1, Number((avail / currentPage.width).toFixed(2))));
+      setZoom(fitted);
+    }
+  };
+
+  useEffect(() => {
+    const el = viewportScrollRef.current;
+    if (!el || !currentPage || typeof ResizeObserver === 'undefined') return;
+    const updateFit = () => {
+      if (manualZoomRef.current) return;
+      const avail = el.clientWidth - 24;
+      if (avail > 80 && currentPage.width > 0) {
+        const fitted = Math.max(0.35, Math.min(1.0, Number((avail / currentPage.width).toFixed(2))));
+        setZoom(fitted);
+      }
+    };
+    updateFit();
+    const ro = new ResizeObserver(updateFit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [currentPage?.width]);
 
   const pushUndo = () => {
     setUndoStack((prev) => [
@@ -901,24 +931,40 @@ export const PdfMarkupEditor: React.FC<PdfMarkupEditorProps> = ({
           </div>
 
           {/* Page Switcher & Zoom Controls */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
             <div className="flex items-center gap-1">
               <button
-                onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))))}
+                onClick={() => {
+                  manualZoomRef.current = true;
+                  setZoom((z) => Math.max(0.35, Number((z - 0.15).toFixed(2))));
+                }}
                 className="p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 cursor-pointer"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300 w-11 text-center">
+              <span className="font-mono tabular-nums text-[11px] text-slate-600 dark:text-slate-300 w-10 text-center">
                 {Math.round(zoom * 100)}%
               </span>
               <button
-                onClick={() => setZoom((z) => Math.min(1.8, Number((z + 0.15).toFixed(2))))}
+                onClick={() => {
+                  manualZoomRef.current = true;
+                  setZoom((z) => Math.min(1.8, Number((z + 0.15).toFixed(2))));
+                }}
                 className="p-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 cursor-pointer"
                 title="Zoom In"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => {
+                  manualZoomRef.current = false;
+                  fitToViewport();
+                }}
+                className="px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-slate-600 dark:text-slate-300 cursor-pointer whitespace-nowrap"
+                title={lang === 'ja' ? '画面幅に合わせる' : 'Fit to Width'}
+              >
+                {lang === 'ja' ? '全体' : 'Fit'}
               </button>
             </div>
 
@@ -1126,7 +1172,7 @@ export const PdfMarkupEditor: React.FC<PdfMarkupEditorProps> = ({
 
       {/* Selected non-textbox deletion bar */}
       {selected && selected.kind !== 'textbox' && (
-        <div className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-between text-xs">
+        <div className="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-slate-600 dark:text-slate-300">
             {lang === 'ja' ? '選択中の注釈アイテムをドラッグして位置調整できます。' : 'Drag the selected annotation to reposition.'}
           </span>
@@ -1141,7 +1187,10 @@ export const PdfMarkupEditor: React.FC<PdfMarkupEditorProps> = ({
       )}
 
       {/* Interactive PDF Page Viewport */}
-      <div className="flex justify-center p-4 bg-slate-200 dark:bg-slate-950 rounded-2xl overflow-auto min-h-[480px]">
+      <div
+        ref={viewportScrollRef}
+        className="flex justify-center p-2 sm:p-4 bg-slate-200 dark:bg-slate-950 rounded-2xl overflow-auto min-h-[340px] sm:min-h-[480px]"
+      >
         {currentPage && (
           <div
             ref={canvasWrapRef}

@@ -95,7 +95,22 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
     }
   };
 
-  // Signature pad canvas handlers
+  // Signature pad canvas handlers (coordinate-scaled for responsive CSS widths)
+  const getCanvasPoint = (
+    canvas: HTMLCanvasElement,
+    e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>
+  ) => {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = 'touches' in e ? e.touches[0].clientX : e.clientX;
+    const clientY = 'touches' in e ? e.touches[0].clientY : e.clientY;
+    const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+    const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY,
+    };
+  };
+
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
     const canvas = sigCanvasRef.current;
     if (!canvas) return;
@@ -103,9 +118,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
     if (!ctx) return;
 
     setIsDrawing(true);
-    const rect = canvas.getBoundingClientRect();
-    const x = 'touches' in e ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
-    const y = 'touches' in e ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(canvas, e);
 
     ctx.strokeStyle = sigColor;
     ctx.lineWidth = sigWidth;
@@ -122,9 +135,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const x = 'touches' in e ? e.touches[0].clientX - rect.left : e.clientX - rect.left;
-    const y = 'touches' in e ? e.touches[0].clientY - rect.top : e.clientY - rect.top;
+    const { x, y } = getCanvasPoint(canvas, e);
 
     ctx.lineTo(x, y);
     ctx.stroke();
@@ -175,7 +186,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
       />
 
       {/* Sub Tabs */}
-      <div className="grid grid-cols-3 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 max-w-2xl mx-auto w-full">
+      <div className="flex overflow-x-auto sm:grid sm:grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 max-w-2xl mx-auto w-full">
         {[
           { id: 'hanko', labelJa: '電子印鑑作成', labelEn: 'Digital Seal (Hanko)', icon: Stamp },
           { id: 'signature', labelJa: '手書き署名', labelEn: 'Signature Pad', icon: PenTool },
@@ -187,7 +198,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center justify-center gap-2 py-2 px-2 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+              className={`flex items-center justify-center gap-2 py-2 px-3 sm:px-2 rounded-lg text-xs font-bold transition whitespace-nowrap shrink-0 ${
                 isActive
                   ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
@@ -202,7 +213,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
 
       {/* 1. Hanko Generator */}
       {activeTab === 'hanko' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
           {/* Controls */}
           <div className="flex flex-col gap-4">
             <div>
@@ -221,7 +232,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
               <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                 {lang === 'ja' ? '印鑑の形状' : 'Seal Type'}
               </label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {[
                   { id: 'round', labelJa: '丸印 (認印・代表印)', labelEn: 'Round Seal (Personal/Corporate)' },
                   { id: 'square', labelJa: '角印 (社判・領収用)', labelEn: 'Square Seal (Company/Receipt)' },
@@ -361,7 +372,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
 
       {/* 2. Handwritten Signature Pad */}
       {activeTab === 'signature' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col items-center gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col items-center gap-5">
           <div className="text-center">
             <h3 className="font-bold text-base text-slate-800 dark:text-slate-100">
               {lang === 'ja' ? '手書きサイン・電子署名パッド' : 'Handwritten Signature Pad'}
@@ -374,7 +385,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
           </div>
 
           {/* Canvas */}
-          <div className="border-2 border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden bg-white shadow-inner cursor-crosshair">
+          <div className="w-full max-w-[500px] border-2 border-slate-300 dark:border-slate-700 rounded-2xl overflow-hidden bg-white shadow-inner cursor-crosshair">
             <canvas
               ref={sigCanvasRef}
               width={500}
@@ -386,7 +397,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
               onTouchStart={startDrawing}
               onTouchMove={draw}
               onTouchEnd={stopDrawing}
-              className="touch-none"
+              className="w-full h-auto block touch-none"
             />
           </div>
 
@@ -445,7 +456,7 @@ export const SignAndStamp: React.FC<SignAndStampProps> = ({
 
       {/* 3. PDF Markup, Text Box, Signer & Redaction Tool */}
       {activeTab === 'pdf-signer' && (
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
             <div>
               <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100">

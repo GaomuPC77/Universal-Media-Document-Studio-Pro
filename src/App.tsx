@@ -532,7 +532,7 @@ export default function App() {
   };
 
   return (
-    <div className="w-full min-h-screen">
+    <div className="w-full min-h-screen overflow-x-clip">
       {/* Toast Notification */}
       <div id="toastNotification" className={`toast-notification ${toastMessage ? 'show' : ''}`}>
         {toastMessage || '完了しました'}
@@ -596,7 +596,7 @@ export default function App() {
         />
 
         {/* Tab Contents - Kept mounted persistently so state and inputs are never lost */}
-        <main className="w-full" id="mainTabContentArea">
+        <main className="w-full min-w-0" id="mainTabContentArea">
           <div style={{ display: activeTab === 'pdf-suite' ? 'block' : 'none' }}>
             <PdfSuite
               lang={lang}
@@ -1215,7 +1215,7 @@ export default function App() {
             {lang === 'ja' ? tutorialSteps[currentTutorialStep].descJa : tutorialSteps[currentTutorialStep].descEn}
           </p>
 
-          <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
             {/* Clickable Step Indicator Dots */}
             <div className="flex items-center gap-1.5">
               {tutorialSteps.map((_, idx) => (
@@ -1301,7 +1301,7 @@ export default function App() {
       {/* Terms of Service Modal */}
       {isTermsOpen && (
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={(e) => { if (e.target === e.currentTarget) setIsTermsOpen(false); }}>
-          <div className="modal-box" style={{ maxWidth: '640px' }}>
+          <div className="modal-box max-w-2xl">
             <div className="modal-header">
               <div className="modal-title">{lang === 'ja' ? '利用規約' : 'Terms of Service'}</div>
               <button className="modal-close" onClick={() => setIsTermsOpen(false)} aria-label="閉じる">
@@ -1383,7 +1383,7 @@ export default function App() {
       {/* Privacy Policy Modal */}
       {isPrivacyOpen && (
         <div className="modal-overlay" style={{ display: 'flex' }} onClick={(e) => { if (e.target === e.currentTarget) setIsPrivacyOpen(false); }}>
-          <div className="modal-box" style={{ maxWidth: '640px' }}>
+          <div className="modal-box max-w-2xl">
             <div className="modal-header">
               <div className="modal-title">{lang === 'ja' ? 'プライバシーポリシー' : 'Privacy Policy'}</div>
               <button className="modal-close" onClick={() => setIsPrivacyOpen(false)} aria-label="閉じる">

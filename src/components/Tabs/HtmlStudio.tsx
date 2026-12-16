@@ -1124,8 +1124,8 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
       >
         {/* Left: Code Editor */}
         {(viewMode === 'split' || viewMode === 'code') && (
-          <div className="card flex flex-col gap-2 p-0 overflow-hidden border border-slate-200 dark:border-slate-800">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+          <div className="card flex flex-col gap-2 p-0 overflow-hidden border border-slate-200 dark:border-slate-800 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <Code className="w-4 h-4 text-blue-500" />
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -1159,7 +1159,7 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
             {showFindReplace && (
               <div className="p-3 bg-blue-50/70 dark:bg-slate-900 border-b border-blue-200 dark:border-slate-700 flex flex-col gap-2 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 flex-1 min-w-[240px]">
+                  <div className="flex items-center gap-2 w-full sm:w-auto sm:flex-1 min-w-0">
                     <div className="relative flex-1">
                       <input
                         type="text"
@@ -1228,7 +1228,7 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
                     value={replaceQuery}
                     onChange={(e) => setReplaceQuery(e.target.value)}
                     placeholder={lang === 'ja' ? '置換後の文字列...' : 'Replace with...'}
-                    className="flex-1 min-w-[200px] px-2.5 py-1 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
+                    className="w-full sm:w-auto sm:flex-1 min-w-0 px-2.5 py-1 text-xs rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100"
                   />
                   <button
                     onClick={handleReplaceNext}
@@ -1260,7 +1260,7 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
               }}
               placeholder={docType === 'markdown' ? '# タイトル\n\nここに記述...' : '<html>...</html>'}
               spellCheck={false}
-              className={`w-full ${isFullscreen ? 'h-[620px]' : 'h-[460px]'} p-4 font-mono text-xs leading-relaxed bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 resize-none focus:outline-hidden`}
+              className={`w-full ${isFullscreen ? 'h-[440px] sm:h-[620px]' : 'h-[340px] sm:h-[460px]'} p-3 sm:p-4 font-mono text-xs leading-relaxed bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 resize-none focus:outline-hidden`}
               style={{ tabSize: 2 }}
             />
             {/* Quick Snippets Bar */}
@@ -1360,7 +1360,7 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
               </button>
             </div>
 
-            <div className={`w-full ${isFullscreen ? 'h-[620px]' : 'h-[460px]'} bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-2 overflow-auto`}>
+            <div className={`w-full ${isFullscreen ? 'h-[440px] sm:h-[620px]' : 'h-[340px] sm:h-[460px]'} bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-2 overflow-auto`}>
               <div
                 style={{
                   width:
@@ -1490,10 +1490,10 @@ export const HtmlStudio: React.FC<HtmlStudioProps> = ({
                   return (
                     <div
                       key={snap.id}
-                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 hover:border-blue-300 dark:hover:border-blue-700 transition flex items-center justify-between gap-3 text-xs"
+                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 hover:border-blue-300 dark:hover:border-blue-700 transition flex flex-wrap items-center justify-between gap-3 text-xs"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
                           <span className="font-bold text-slate-800 dark:text-slate-200 truncate">
                             {snap.fileName}
                           </span>

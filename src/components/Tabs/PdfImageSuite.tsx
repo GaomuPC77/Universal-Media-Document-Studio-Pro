@@ -387,7 +387,7 @@ export const PdfImageSuite: React.FC<PdfImageSuiteProps> = ({
 
           {/* Select Loaded PDF */}
           <div>
-            <label className="whitespace-nowrap">{lang === 'ja' ? '変換対象のPDFファイルを選択:' : 'Select Target PDF File:'}</label>
+            <label>{lang === 'ja' ? '変換対象のPDFファイルを選択:' : 'Select Target PDF File:'}</label>
             <select
               value={selectedPdfId}
               onChange={(e) => {
@@ -499,7 +499,7 @@ export const PdfImageSuite: React.FC<PdfImageSuiteProps> = ({
           {/* Converted Results Grid */}
           {convertedImages.length > 0 && (
             <div className="flex flex-col gap-3 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-xs text-slate-700 dark:text-slate-200">
                   {lang === 'ja' ? `変換完了 (${convertedImages.length} ページ):` : `Converted (${convertedImages.length} pages):`}
                 </span>
@@ -556,7 +556,7 @@ export const PdfImageSuite: React.FC<PdfImageSuiteProps> = ({
 
           {/* Image Files Selector */}
           <div>
-            <label className="whitespace-nowrap">{lang === 'ja' ? '結合対象の画像ファイルを選択・追加:' : 'Select Target Image File to Add:'}</label>
+            <label>{lang === 'ja' ? '結合対象の画像ファイルを選択・追加:' : 'Select Target Image File to Add:'}</label>
             <select
               value=""
               onChange={(e) => {
